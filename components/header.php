@@ -1,4 +1,8 @@
 <?php
+// Output buffering agar header("Location: ...") tetap berfungsi walau HTML sudah mulai dicetak
+if (ob_get_level() === 0) {
+    ob_start();
+}
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }

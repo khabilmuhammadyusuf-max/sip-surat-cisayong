@@ -1,12 +1,20 @@
 <?php
-$page_title = "Dasbor Admin Desa - Khusus Permohonan Surat ADD";
-include __DIR__ . '/../components/header.php';
-include __DIR__ . '/../components/sidebar_desa.php';
-
-if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'desa') {
+// Cek sesi login SEBELUM ada output HTML apa pun
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+require_once __DIR__ . '/../config/database.php';
+if (!defined('BASE_URL')) {
+    define('BASE_URL', '/surkec/');
+}
+if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'desa') {
     header("Location: " . BASE_URL . "auth/login.php");
     exit;
 }
+
+$page_title = "Dasbor Admin Desa - Khusus Permohonan Surat ADD";
+include __DIR__ . '/../components/header.php';
+include __DIR__ . '/../components/sidebar_desa.php';
 
 $user_id       = $_SESSION['user_id'];
 $user_nama     = $_SESSION['nama'] ?? 'Perangkat Desa';
